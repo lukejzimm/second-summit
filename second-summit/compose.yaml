@@ -1,0 +1,25 @@
+# Homelab: build the image here and run it on port 8080.
+services:
+  web:
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:?set APP_VERSION in .env}
+    image: ${DOCKERHUB_USER:?set DOCKERHUB_USER in .env}/second-summit:${APP_VERSION}
+    env_file: .env
+    environment:
+      HOST_LABEL: Homelab
+    ports:
+      - "8080:8000"
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"

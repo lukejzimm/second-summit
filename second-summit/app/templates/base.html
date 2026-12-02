@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Home{% endblock %} | Second Summit Outfitters</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="{{ url_for('home') }}">Second Summit Outfitters</a>
+      <nav>
+        {% for endpoint, label in [('home','Home'), ('shop','Shop'), ('insights','Insights'), ('about','About')] %}
+        <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% if degraded %}
+    <p class="notice">Descriptions and photos are temporarily unavailable. Prices and availability are current.</p>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>A fictional business built for a class project. Inventory and sales data are simulated.</p>
+      <p>Served by: <strong>{{ host_label }}</strong> &middot; Version {{ app_version }}</p>
+    </div>
+  </footer>
+</body>
+</html>

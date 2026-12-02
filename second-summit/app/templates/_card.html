@@ -1,0 +1,14 @@
+{% macro card(item) %}
+<article class="card">
+  <a href="{{ url_for('item_detail', item_id=item.item_id) }}">
+    <img src="{{ item.images[0] }}" alt="{{ item.title }}" width="800" height="600" loading="lazy">
+    <div class="card-body">
+      <p class="meta">{{ item.category }}{% if item.profile.condition %} &middot; {{ item.profile.condition }}{% endif %}</p>
+      <h3>{{ item.title }}</h3>
+      {% if item.profile.description %}<p class="blurb">{{ item.profile.description|truncate(110) }}</p>{% endif %}
+      <p class="price">${{ "{:,.2f}".format(item.price) }}
+        {% if item.status == 'sold' %}<span class="badge">Sold</span>{% endif %}</p>
+    </div>
+  </a>
+</article>
+{% endmacro %}

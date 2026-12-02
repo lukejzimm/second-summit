@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<h1>About Second Summit</h1>
+<p>Second Summit Outfitters is a fictional shop that buys and resells used outdoor equipment. Each item is listed individually, with its own condition grade and price.</p>
+<h2>What we carry</h2>
+<ul>
+  <li><strong>Camping:</strong> tents, sleeping bags, stoves, cookware, lanterns and water filters.</li>
+  <li><strong>Hiking:</strong> daypacks and multi-day backpacks.</li>
+  <li><strong>Snow:</strong> skis, boots, poles and snowshoes.</li>
+</ul>
+<h2>How this site works</h2>
+<ul>
+  <li>One Docker image runs the website on a homelab, an Azure virtual machine and Azure App Service.</li>
+  <li>PostgreSQL stores inventory, prices and sales.</li>
+  <li>MongoDB stores descriptions, specifications and condition grades.</li>
+  <li>Azure Blob Storage serves the product images.</li>
+</ul>
+<p>This is a read-only demonstration. It has no checkout, payments or customer accounts.</p>
+{% endblock %}

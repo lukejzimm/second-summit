@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_card.html" import card %}
+{% block content %}
+<section class="hero">
+  <h1>Good gear deserves a second trip.</h1>
+  <p>We inspect and resell used tents, packs, sleeping bags, snow gear and camp kitchen equipment, so you can get outside for less.</p>
+  <a class="button" href="{{ url_for('shop') }}">Browse the shop</a>
+</section>
+<h2>Recently added</h2>
+<div class="grid">
+  {% for item in items %}{{ card(item) }}{% else %}<p>No items are available right now.</p>{% endfor %}
+</div>
+{% endblock %}

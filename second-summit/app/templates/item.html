@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('shop') }}">&larr; Back to shop</a></p>
+<div class="detail">
+  <div class="photos">
+    {% for src in item.images %}
+    <img src="{{ src }}" alt="{{ item.title }}, photo {{ loop.index }}" width="800" height="600">
+    {% endfor %}
+  </div>
+  <div>
+    <p class="meta">{{ item.category }} &middot; {{ item.sku }}</p>
+    <h1>{{ item.title }}</h1>
+    <p class="price big">${{ "{:,.2f}".format(item.price) }}
+      <span class="badge">{{ item.status|capitalize }}</span></p>
+    {% set p = item.profile %}
+    {% if p.condition %}<p><strong>Condition:</strong> {{ p.condition }}</p>{% endif %}
+    {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+    {% if p.specs %}
+    <h2>Specifications</h2>
+    <table>
+      {% for key, value in p.specs.items() %}
+      <tr>
+        <th scope="row">{{ key.replace('_', ' ')|capitalize }}</th>
+        <td>{% if value is sameas true %}Yes{% elif value is sameas false %}No{% else %}{{ value }}{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% endif %}
+    {% if p.features %}
+    <h2>Features</h2>
+    <ul>{% for feature in p.features %}<li>{{ feature }}</li>{% endfor %}</ul>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

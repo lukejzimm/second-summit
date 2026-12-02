@@ -1,0 +1,42 @@
+# Azure VM: pull the same image and put Caddy (automatic HTTPS) in front of it.
+services:
+  web:
+    image: ${DOCKERHUB_USER:?set DOCKERHUB_USER in .env}/second-summit:${APP_VERSION:?set APP_VERSION in .env}
+    env_file: .env
+    environment:
+      HOST_LABEL: Azure VM
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?set SITE_ADDRESS in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+    restart: unless-stopped
+    logging:
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_card.html" import card %}
+{% block title %}Shop{% endblock %}
+{% block content %}
+<h1>Shop used gear</h1>
+<form class="filters" method="get">
+  <label>Search
+    <input type="search" name="q" value="{{ q }}" maxlength="80" placeholder="tent, backpack, stove">
+  </label>
+  <label>Category
+    <select name="category">
+      <option value="">All categories</option>
+      {% for c in categories %}
+      <option value="{{ c.category_id }}" {% if c.category_id == category_id %}selected{% endif %}>{{ c.name }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label class="check"><input type="checkbox" name="sold" value="1" {% if include_sold %}checked{% endif %}> Include sold items</label>
+  <button type="submit">Apply</button>
+</form>
+<p class="meta">{{ items|length }} item{{ '' if items|length == 1 else 's' }}</p>
+<div class="grid">
+  {% for item in items %}{{ card(item) }}{% else %}<p>No items match. Try a different search.</p>{% endfor %}
+</div>
+{% endblock %}

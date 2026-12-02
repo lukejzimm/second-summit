@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Insights{% endblock %}
+
+{% macro bars(rows, heading, unit_heading, money=false) %}
+<section class="panel">
+  <h2>{{ heading }}</h2>
+  {% set top = rows|map(attribute='value')|max if rows else 0 %}
+  {% if rows %}
+  <table class="bars">
+    <thead><tr><th scope="col">Group</th><th scope="col" aria-label="Bar"></th><th scope="col">{{ unit_heading }}</th></tr></thead>
+    <tbody>
+    {% for row in rows %}
+      {% set shown = "${:,.2f}".format(row.value) if money else row.value %}
+      <tr>
+        <th scope="row">{{ row.label }}</th>
+        <td class="track">
+          <svg width="100%" height="18" role="presentation">
+            <title>{{ row.label }}: {{ shown }}{% if row.units is defined %} from {{ row.units }} item(s){% endif %}</title>
+            <rect class="bar" x="0" y="1" height="16" rx="3" width="{{ (100 * row.value / top)|round(2) if top else 0 }}%"></rect>
+          </svg>
+        </td>
+        <td class="num">{{ shown }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p>No data yet.</p>{% endif %}
+</section>
+{% endmacro %}
+
+{% block content %}
+<h1>Inventory and resale insights</h1>
+<div class="stats">
+  <div class="stat"><span>Items available</span><strong>{{ data.available }}</strong></div>
+  <div class="stat"><span>Items resold</span><strong>{{ data.sold }}</strong></div>
+  <div class="stat"><span>Available list value</span><strong>${{ "{:,.0f}".format(data.list_value) }}</strong></div>
+  <div class="stat"><span>Sales revenue</span><strong>${{ "{:,.0f}".format(data.revenue) }}</strong></div>
+  <div class="stat"><span>Revenue minus item cost</span><strong>${{ "{:,.0f}".format(data.margin) }}</strong></div>
+  <div class="stat"><span>Median days to sale</span><strong>{{ "{:g}".format(data.median_days) if data.median_days is not none else "n/a" }}</strong></div>
+</div>
+<p class="meta">All figures use simulated data. Revenue minus item cost excludes overhead.</p>
+{{ bars(data.by_category, "Available items by category", "Items") }}
+{{ bars(weekly, "Revenue by week", "Revenue", money=true) }}
+{% if conditions is not none %}
+{{ bars(conditions, "Available items by condition", "Items") }}
+<p class="meta">Availability comes from PostgreSQL and condition grades come from MongoDB.</p>
+{% else %}
+<p class="notice">Condition data is temporarily unavailable.</p>
+{% endif %}
+{% endblock %}
