@@ -9,7 +9,13 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="{{ url_for('home') }}">Second Summit Outfitters</a>
+      <a class="brand" href="{{ url_for('home') }}">
+        <svg class="logo" viewBox="0 0 48 50" width="38" height="40" role="img" aria-label="Second Summit logo">
+          <path d="M3 31 L17 8 L24 19 L29 12 L45 31 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+          <text x="24" y="47" text-anchor="middle" font-family="system-ui, 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" fill="currentColor">2nd</text>
+        </svg>
+        <span>Second Summit Outfitters</span>
+      </a>
       <nav>
         {% for endpoint, label in [('home','Home'), ('shop','Shop'), ('insights','Insights'), ('about','About')] %}
         <a href="{{ url_for(endpoint) }}" {% if request.endpoint == endpoint %}aria-current="page"{% endif %}>{{ label }}</a>

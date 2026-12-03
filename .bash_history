@@ -71,3 +71,20 @@ docker inspect
 docker inspect --help
 docker container ls
 exit
+git status
+git init -b main
+git add .
+git status
+git commit -m "Second Summit website creation 1.0.0"
+git config --global user.email "zimm0414@vandals.uidaho.edu"
+git config --global user.name "Luke Zimmer"
+git commit -m "Second Summit website creation 1.0.0"
+git remote add origin https://github.com/zimm0414/second-summit.git
+git push -u origin main
+git remote add origin https://github.com/lukejzimm/second-summit.git
+git remote remove origin https://github.com/lukejzimm/second-summit.git
+git remote add origin https://github.com/lukejzimm/second-summit.git
+git remote remove origin
+git remote add origin https://github.com/lukejzimm/second-summit.git
+git push -u origin main
+exit

@@ -21,7 +21,8 @@ header { background: var(--brand); color: var(--on-brand); }
 .nav { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center;
   justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
 header a { color: var(--on-brand); text-decoration: none; }
-.brand { font-weight: 700; font-size: 1.2rem; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; }
+.logo { flex: none; }
 nav { display: flex; gap: 18px; }
 nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
 main { padding-top: 24px; padding-bottom: 48px; }
